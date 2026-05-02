@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>山歩き身体ラボ</title>
+    <link rel="icon" href="data:," />
+    <script>
+      tailwind = {
+        theme: {
+          extend: {
+            colors: {
+              snow: "#F8FAF7",
+              alpine: "#1F5F46",
+              forest: "#0F2F25",
+              moss: "#DDEADF",
+              mint: "#7BC9A4",
+              granite: "#64706A",
+              line: "#D9E1DC",
+              sky: "#8DB9C7",
+              sand: "#D8C9A3",
+            },
+            boxShadow: {
+              soft: "0 18px 50px rgba(15, 47, 37, 0.08)",
+              panel: "0 10px 30px rgba(15, 47, 37, 0.07)",
+            },
+            fontFamily: {
+              sans: ["Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.28.4/babel.min.js"></script>
+    <script type="text/babel" data-presets="react" src="/src/main.jsx"></script>
+  </body>
+</html>

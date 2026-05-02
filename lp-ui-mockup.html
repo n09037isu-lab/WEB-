@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mountain Intelligence UI Mockup</title>
+    <style>
+      :root {
+        --snow: #f8faf7;
+        --white: #ffffff;
+        --alpine: #1f5f46;
+        --forest: #0f2f25;
+        --moss: #ddeadf;
+        --mint: #7bc9a4;
+        --granite: #64706a;
+        --line: #d9e1dc;
+        --sky: #8db9c7;
+        --sand: #d8c9a3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--snow);
+        color: var(--forest);
+        font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        letter-spacing: 0;
+      }
+
+      .page {
+        width: 1440px;
+        min-height: 1800px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(248, 250, 247, 0.95), rgba(248, 250, 247, 1) 40%),
+          radial-gradient(circle at 76% 16%, rgba(123, 201, 164, 0.16), transparent 28%),
+          radial-gradient(circle at 18% 10%, rgba(141, 185, 199, 0.18), transparent 26%);
+      }
+
+      header {
+        height: 92px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 92px;
+        border-bottom: 1px solid rgba(217, 225, 220, 0.8);
+        background: rgba(248, 250, 247, 0.86);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 700;
+        color: var(--forest);
+      }
+
+      .mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: var(--alpine);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mark::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 12px;
+        width: 24px;
+        height: 18px;
+        background: linear-gradient(135deg, transparent 48%, var(--snow) 50%);
+        transform: rotate(45deg);
+        opacity: 0.95;
+      }
+
+      nav {
+        display: flex;
+        gap: 34px;
+        align-items: center;
+        color: var(--granite);
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .nav-cta {
+        border: 1px solid var(--alpine);
+        color: var(--alpine);
+        padding: 12px 18px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .hero {
+        min-height: 724px;
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 72px;
+        align-items: center;
+        padding: 74px 92px 78px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--alpine);
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 28px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: var(--mint);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 68px;
+        line-height: 1.14;
+        font-weight: 700;
+        color: var(--forest);
+      }
+
+      .hero-copy {
+        margin: 28px 0 0;
+        color: var(--granite);
+        font-size: 19px;
+        line-height: 2;
+      }
+
+      .actions {
+        display: flex;
+        gap: 16px;
+        margin-top: 38px;
+        align-items: center;
+      }
+
+      .button {
+        height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 24px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        border: 1px solid var(--line);
+      }
+
+      .button.primary {
+        background: var(--alpine);
+        color: white;
+        border-color: var(--alpine);
+      }
+
+      .button.secondary {
+        background: white;
+        color: var(--forest);
+      }
+
+      .hero-meta {
+        display: flex;
+        gap: 36px;
+        margin-top: 50px;
+      }
+
+      .metric {
+        padding-left: 16px;
+        border-left: 1px solid var(--line);
+      }
+
+      .metric strong {
+        display: block;
+        color: var(--alpine);
+        font-size: 28px;
+      }
+
+      .metric span {
+        color: var(--granite);
+        font-size: 13px;
+      }
+
+      .visual {
+        position: relative;
+        height: 560px;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(15, 47, 37, 0.08)),
+          linear-gradient(145deg, rgba(248, 250, 247, 1) 0%, rgba(221, 234, 223, 0.75) 52%, rgba(141, 185, 199, 0.32) 100%);
+        border: 1px solid rgba(217, 225, 220, 0.9);
+      }
+
+      .mountain {
+        position: absolute;
+        inset: 0;
+      }
+
+      .ridge {
+        position: absolute;
+        left: -40px;
+        right: -20px;
+        bottom: 0;
+        height: 342px;
+        clip-path: polygon(0 66%, 14% 40%, 26% 56%, 41% 18%, 52% 43%, 64% 25%, 77% 59%, 91% 36%, 100% 55%, 100% 100%, 0 100%);
+        background: linear-gradient(180deg, rgba(31, 95, 70, 0.86), rgba(15, 47, 37, 1));
+      }
+
+      .ridge.back {
+        bottom: 68px;
+        height: 270px;
+        opacity: 0.36;
+        clip-path: polygon(0 70%, 20% 44%, 32% 58%, 48% 26%, 62% 50%, 77% 24%, 100% 60%, 100% 100%, 0 100%);
+        background: var(--sky);
+      }
+
+      .trail {
+        position: absolute;
+        left: 330px;
+        bottom: 0;
+        width: 86px;
+        height: 300px;
+        background: linear-gradient(180deg, rgba(216, 201, 163, 0), rgba(216, 201, 163, 0.72));
+        clip-path: polygon(44% 0, 58% 0, 100% 100%, 0 100%);
+        opacity: 0.9;
+      }
+
+      .data-panel {
+        position: absolute;
+        right: 38px;
+        top: 40px;
+        width: 286px;
+        padding: 22px;
+        border: 1px solid rgba(217, 225, 220, 0.9);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(16px);
+      }
+
+      .panel-title {
+        display: flex;
+        justify-content: space-between;
+        color: var(--forest);
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .signal {
+        color: var(--mint);
+      }
+
+      .chart {
+        height: 108px;
+        margin: 18px 0;
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(90deg, rgba(217, 225, 220, 0.65) 1px, transparent 1px) 0 0 / 34px 100%,
+          linear-gradient(180deg, transparent 25%, rgba(123, 201, 164, 0.25) 26%, transparent 27%, transparent 62%, rgba(141, 185, 199, 0.22) 63%, transparent 64%);
+        position: relative;
+      }
+
+      .chart::after {
+        content: "";
+        position: absolute;
+        inset: 18px 3px 18px 3px;
+        background: none;
+        border-top: 3px solid var(--alpine);
+        border-radius: 50%;
+        transform: skewX(-18deg) rotate(-7deg);
+      }
+
+      .status {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .chip {
+        padding: 12px;
+        border-radius: 8px;
+        background: rgba(221, 234, 223, 0.62);
+      }
+
+      .chip b {
+        display: block;
+        font-size: 19px;
+        color: var(--alpine);
+      }
+
+      .chip span {
+        font-size: 11px;
+        color: var(--granite);
+      }
+
+      .body-map {
+        position: absolute;
+        left: 48px;
+        bottom: 48px;
+        width: 210px;
+        height: 260px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+        background: rgba(15, 47, 37, 0.22);
+        backdrop-filter: blur(8px);
+      }
+
+      .body-map::before {
+        content: "";
+        position: absolute;
+        inset: 28px 60px 24px;
+        border: 2px solid rgba(248, 250, 247, 0.72);
+        border-radius: 999px 999px 46px 46px;
+      }
+
+      .joint {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--mint);
+        box-shadow: 0 0 0 8px rgba(123, 201, 164, 0.16);
+      }
+
+      .j1 { left: 95px; top: 70px; }
+      .j2 { left: 74px; top: 134px; }
+      .j3 { right: 74px; top: 134px; }
+      .j4 { left: 82px; bottom: 54px; }
+      .j5 { right: 82px; bottom: 54px; }
+
+      .section {
+        padding: 86px 92px;
+        border-top: 1px solid rgba(217, 225, 220, 0.75);
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 60px;
+        margin-bottom: 36px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 42px;
+        line-height: 1.35;
+        color: var(--forest);
+      }
+
+      .section-head p {
+        width: 448px;
+        margin: 0;
+        color: var(--granite);
+        line-height: 1.9;
+        font-size: 16px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .card {
+        min-height: 238px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 8px;
+        border: 1px solid rgba(123, 201, 164, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--alpine);
+        font-weight: 800;
+        margin-bottom: 26px;
+        background: rgba(221, 234, 223, 0.48);
+      }
+
+      .card h3 {
+        margin: 0 0 14px;
+        color: var(--forest);
+        font-size: 22px;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--granite);
+        line-height: 1.85;
+        font-size: 15px;
+      }
+
+      .workflow {
+        background: linear-gradient(180deg, rgba(221, 234, 223, 0.58), rgba(248, 250, 247, 0.98));
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 42px;
+        align-items: stretch;
+      }
+
+      .analysis-board {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--forest);
+        padding: 34px;
+        color: white;
+        min-height: 398px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .analysis-board::after {
+        content: "";
+        position: absolute;
+        inset: 50px -60px auto auto;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(123, 201, 164, 0.32);
+        transform: rotate(24deg);
+      }
+
+      .board-label {
+        color: var(--mint);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .board-title {
+        margin: 22px 0 0;
+        font-size: 34px;
+        line-height: 1.35;
+        font-weight: 700;
+      }
+
+      .mini-grid {
+        position: absolute;
+        left: 34px;
+        right: 34px;
+        bottom: 34px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .mini {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .mini strong {
+        display: block;
+        font-size: 23px;
+        color: white;
+      }
+
+      .mini span {
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 12px;
+      }
+
+      .step-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        gap: 20px;
+        align-items: start;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .num {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--alpine);
+        color: white;
+        font-weight: 800;
+      }
+
+      .step h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--granite);
+        line-height: 1.75;
+      }
+
+      .final-band {
+        padding: 72px 92px 90px;
+        background: var(--forest);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .final-band h2 {
+        color: white;
+        width: 670px;
+      }
+
+      .final-band p {
+        width: 420px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.9;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div class="brand">
+          <div class="mark"></div>
+          <span>ALPINE MOTION AI</span>
+        </div>
+        <nav>
+          <span>解析</span>
+          <span>理学療法</span>
+          <span>山岳適応</span>
+          <span>導入事例</span>
+          <span class="nav-cta">相談する</span>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">登山 × AI × 理学療法</div>
+          <h1>山を歩く身体を、AIで整える。</h1>
+          <p class="hero-copy">
+            歩行・姿勢・疲労の兆候を読み解き、登山者一人ひとりに合わせたコンディショニングを提案。自然のなかで動ける身体を、科学の視点から支えます。
+          </p>
+          <div class="actions">
+            <div class="button primary">初回評価を予約</div>
+            <div class="button secondary">解析デモを見る</div>
+          </div>
+          <div class="hero-meta">
+            <div class="metric"><strong>24h</strong><span>行動ログ解析</span></div>
+            <div class="metric"><strong>8項目</strong><span>姿勢・関節評価</span></div>
+            <div class="metric"><strong>AI</strong><span>個別運動提案</span></div>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="mountain">
+            <div class="ridge back"></div>
+            <div class="ridge"></div>
+            <div class="trail"></div>
+          </div>
+          <div class="data-panel">
+            <div class="panel-title">
+              <span>歩行負荷スコア</span>
+              <span class="signal">LIVE</span>
+            </div>
+            <div class="chart"></div>
+            <div class="status">
+              <div class="chip"><b>72</b><span>膝関節負荷</span></div>
+              <div class="chip"><b>18°</b><span>骨盤傾斜</span></div>
+            </div>
+          </div>
+          <div class="body-map">
+            <div class="joint j1"></div>
+            <div class="joint j2"></div>
+            <div class="joint j3"></div>
+            <div class="joint j4"></div>
+            <div class="joint j5"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>自然環境で起きる身体変化を、臨床視点で読み替える。</h2>
+          <p>標高差、荷重、歩幅、下山時の衝撃。山で起きる動きの変化をAIが整理し、理学療法士が改善プランへつなげます。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">01</div>
+            <h3>歩行データ解析</h3>
+            <p>スマートウォッチや動画から歩行リズム、左右差、疲労サインを可視化します。</p>
+          </article>
+          <article class="card">
+            <div class="icon">02</div>
+            <h3>関節・筋機能評価</h3>
+            <p>膝、股関節、足部の使い方を評価し、登山中の痛みや不安定感を予防します。</p>
+          </article>
+          <article class="card">
+            <div class="icon">03</div>
+            <h3>個別トレーニング</h3>
+            <p>登山計画や体力に合わせて、準備期から下山後の回復まで提案します。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section workflow">
+        <div class="section-head">
+          <h2>山行ログから、次の一歩を設計する。</h2>
+          <p>AIの推定結果をそのまま結論にせず、臨床家の観察と組み合わせて、実践できる改善へ落とし込みます。</p>
+        </div>
+        <div class="steps">
+          <div class="analysis-board">
+            <div class="board-label">AI MOTION REPORT</div>
+            <div class="board-title">疲労の出方とフォームの崩れを、時系列で把握。</div>
+            <div class="mini-grid">
+              <div class="mini"><strong>86%</strong><span>下山時リスク</span></div>
+              <div class="mini"><strong>+12</strong><span>歩幅変動</span></div>
+              <div class="mini"><strong>LOW</strong><span>回復負荷</span></div>
+            </div>
+          </div>
+          <div class="step-list">
+            <div class="step">
+              <div class="num">1</div>
+              <div><h3>山行前の身体チェック</h3><p>関節可動域、バランス、荷物を背負った姿勢を確認します。</p></div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div><h3>行動ログと動画をAI解析</h3><p>勾配や疲労に応じて、動きがどう変化したかを抽出します。</p></div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div><h3>理学療法士が改善計画化</h3><p>痛みの予防、歩行効率、回復を含めた個別メニューにします。</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-band">
+        <h2>感覚だけに頼らない、これからの登山コンディショニング。</h2>
+        <p>山の経験と身体の専門性、そしてAIの観察力を重ねて、より長く安全に歩き続けるためのLP体験を設計します。</p>
+      </section>
+    </main>
+  </body>
+</html>
